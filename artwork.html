@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Artworks gallery</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --bg: #0d0614;
+        --surface: #1c0f2b;
+        --accent: #ff3fa4;
+        --accent-soft: #ff9be7;
+        --border: rgba(255, 105, 180, 0.2);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        width: 100%;
+        min-height: 100vh;
+        background:
+            radial-gradient(
+                ellipse at 50% 0%,
+                rgba(255, 45, 149, 0.12),
+                transparent 55%
+            ),
+            var(--bg);
+        overflow-x: hidden;
+    }
+
+    /* ===== GALLERY ===== */
+
+    .gallery {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 100%;
+        max-width: 900px;
+
+        margin: 0 auto;
+        padding: 55px 20px;
+
+        gap: 30px;
+    }
+
+    /* ===== ARTWORK CARDS ===== */
+
+    .artwork {
+        width: 100%;
+        padding: 10px;
+
+        background: linear-gradient(
+            145deg,
+            rgba(255, 63, 164, 0.12),
+            var(--surface),
+            rgba(192, 75, 255, 0.08)
+        );
+
+        border: 1px solid var(--border);
+        border-radius: 18px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 12px 34px rgba(0, 0, 0, 0.5),
+            0 0 22px rgba(255, 63, 164, 0.08);
+
+        transition:
+            transform 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .artwork:hover {
+        transform: translateY(-3px);
+
+        border-color: rgba(255, 63, 164, 0.55);
+
+        box-shadow:
+            0 16px 38px rgba(0, 0, 0, 0.5),
+            0 0 30px rgba(255, 63, 164, 0.2);
+    }
+
+    /* ===== IMAGES ===== */
+
+    .artwork img {
+        display: block;
+
+        width: 100%;
+        height: auto;
+
+        max-height: 850px;
+
+        object-fit: contain;
+
+        border-radius: 10px;
+    }
+
+    /* ===== MOBILE ===== */
+
+    @media (max-width: 600px) {
+        .gallery {
+            padding: 25px 12px;
+            gap: 18px;
+        }
+
+        .artwork {
+            padding: 6px;
+            border-radius: 13px;
+        }
+
+        .artwork img {
+            max-height: 75vh;
+            border-radius: 8px;
+        }
+    }
+
+    /* ===== REDUCED MOTION ===== */
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        .artwork {
+            transition: none;
+        }
+    }
+
+</style>
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+</head>
+
+<body>
+
+<div class="gallery">
+
+    <!-- Иллюстрация 1 -->
+    <div class="artwork">
+        <img src="assets/artwork1.gif" alt="Иллюстрация 1">
+    </div>
+
+    <!-- Иллюстрация 2 -->
+    <div class="artwork">
+        <img src="assets/artwork2.gif" alt="Иллюстрация 2">
+    </div>
+
+    <!-- Иллюстрация 3 -->
+    <div class="artwork">
+        <img src="assets/artwork3.gif" alt="Иллюстрация 3">
+    </div>
+
+    <!-- Иллюстрация 4 -->
+    <div class="artwork">
+        <img src="assets/artwork4.gif" alt="Иллюстрация 4">
+    </div>
+
+    <p style="font-family: 'Segoe UI', sans-serif; color: #b9a3c9; text-align: center; font-size: 1.1rem; margin-top: 10px; padding-bottom: 30px;">
+    and much more...
+    </p>
+
+</div>
+
+</body>
+</html>
